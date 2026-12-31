@@ -216,7 +216,9 @@ import SwiftUI
         try await settle()
         Tests.check(panel.frame == initial, "stable return to lights")
         fixture.page = .settings
-        try await Tests.waitUntil { panel.frame.height < 390 }
+        try await Tests.waitUntil(detail: {
+            "Settings window \(panel.frame.size), host \(panel.host.frame.size), ideal \(panel.host.fittingSize)"
+        }) { panel.frame.height < 390 }
         Tests.check(panel.frame.size == panel.host.fittingSize, "glass window resizes to settings")
         fixture.page = .lights
         try await Tests.waitUntil { panel.frame.size == initial.size && panel.host.frame.size == initial.size }

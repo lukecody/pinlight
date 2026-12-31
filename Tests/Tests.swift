@@ -57,12 +57,12 @@ import SwiftUI
         catch { check(error as? HueError == issue, "wrong bridge error", line: line) }
     }
 
-    static func waitUntil(file: StaticString = #fileID, line: UInt = #line, _ condition: () -> Bool) async throws {
+    static func waitUntil(file: StaticString = #fileID, line: UInt = #line, detail: () -> String = { "" }, _ condition: () -> Bool) async throws {
         for _ in 0..<350 {
             if condition() { return }
             try await Task.sleep(nanoseconds: 10_000_000)
         }
-        fatalError("Timed out after \(count) checks", file: file, line: line)
+        fatalError("Timed out after \(count) checks. \(detail())", file: file, line: line)
     }
 
     static func main() {

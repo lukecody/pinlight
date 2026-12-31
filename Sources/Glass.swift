@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 struct GlassRim<S: InsettableShape>: View {
     let shape: S
@@ -32,12 +33,23 @@ struct GlassPress: ButtonStyle {
 
     override func invalidateIntrinsicContentSize() {
         super.invalidateIntrinsicContentSize()
+        requestMeasurement()
+    }
+
+    override func layout() {
+        super.layout()
+        requestMeasurement()
+    }
+
+    func requestMeasurement() {
         guard !queued, sizeChanged != nil else { return }
         queued = true
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
+            self.layoutSubtreeIfNeeded()
+            let size = self.fittingSize
             self.queued = false
-            self.sizeChanged?(self.fittingSize)
+            self.sizeChanged?(size)
         }
     }
 }
@@ -54,6 +66,7 @@ struct GlassPress: ButtonStyle {
 @MainActor final class LampWindow: NSPanel, NSWindowDelegate {
     private weak var anchor: NSStatusBarButton?
     let host: PanelHost
+    private var pageObservation: AnyCancellable?
 
     override var canBecomeKey: Bool { true }
 
@@ -72,6 +85,9 @@ struct GlassPress: ButtonStyle {
         host.sizingOptions = [.intrinsicContentSize]
         host.autoresizingMask = [.width, .height]
         host.sizeChanged = { [weak self] in self?.resize($0) }
+        // Older AppKit versions can skip intrinsic-size invalidation on a page
+        // change. Request a fitting pass after the published value is committed.
+        pageObservation = model.$page.dropFirst().sink { [weak host] _ in host?.requestMeasurement() }
         // Resolve the public macOS 26 class at runtime on Macs with an older build SDK.
         if #available(macOS 26, *), useSystemGlass,
            let type = NSClassFromString("NSGlassEffectView") as? NSView.Type {
