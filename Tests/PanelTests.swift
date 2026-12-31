@@ -161,7 +161,8 @@ import SwiftUI
         try await click(272, 383)
         Tests.check(model.pinned?.name == "Zone 20", "pin a filtered group")
         window.orderOut(nil)
-        try await checkWindow()
+        try await checkWindow(useSystemGlass: false)
+        if #available(macOS 26, *) { try await checkWindow(useSystemGlass: true) }
         let scale = TemperatureScale(200...450)
         Tests.check(scale?.mireds(-1) == 450 && scale?.mireds(101) == 200, "hardware temperature limits")
         Tests.check(scale?.position(5000) == 100 && TemperatureScale(200...200) == nil, "fixed temperature")
@@ -169,10 +170,10 @@ import SwiftUI
     }
 
     // Exercise the actual menu bar window separately from the mouse event fixture.
-    private func checkWindow() async throws {
+    private func checkWindow(useSystemGlass: Bool) async throws {
         let home = SimulatedBridge()
         let fixture = Controller(simulation: home)
-        let panel = LampWindow(model: fixture)
+        let panel = LampWindow(model: fixture, useSystemGlass: useSystemGlass)
         panel.setFrameOrigin(NSPoint(x: -10000, y: -10000))
         panel.alphaValue = 0
         panel.ignoresMouseEvents = true
@@ -181,9 +182,11 @@ import SwiftUI
         await fixture.reload()
         try await Tests.waitUntil { panel.frame.height > 450 && panel.frame.size == panel.host.fittingSize }
         Tests.check(panel.frame.width == 360, "glass window tracks content on initial load")
-        if #available(macOS 26, *) {
+        if useSystemGlass {
             Tests.check(panel.contentView.map { String(describing: type(of: $0)) } == "NSGlassEffectView",
                         "native glass surface")
+        } else {
+            Tests.check(panel.contentView is NSVisualEffectView, "frosted material surface")
         }
         Tests.check(panel.contentView?.layer?.cornerRadius == 32 && panel.contentView?.layer?.masksToBounds == true,
                     "the window masks its own glass corners")
@@ -215,6 +218,9 @@ import SwiftUI
         fixture.page = .settings
         try await Tests.waitUntil { panel.frame.height < 390 }
         Tests.check(panel.frame.size == panel.host.fittingSize, "glass window resizes to settings")
+        fixture.page = .lights
+        try await Tests.waitUntil { panel.frame.size == initial.size && panel.host.frame.size == initial.size }
+        Tests.check(panel.host.fittingSize == initial.size, "the lights panel expands after settings")
         panel.cancelOperation(nil)
         Tests.check(!panel.isVisible, "escape dismisses the panel")
     }

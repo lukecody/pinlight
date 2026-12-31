@@ -4,7 +4,7 @@
   <p><strong>Philips Hue controls for the Mac menu bar</strong></p>
   <p>Pin a light, room or zone. Click the bulb to switch it. Right-click to dim it.</p>
   <p><a href="https://github.com/lukecody/office-lamp/releases/latest/download/Office-Lamp.dmg"><strong>Download for Mac ↓</strong></a> · <a href="https://lukecody.github.io/office-lamp/#install">Installation guide</a> · <a href="https://lukecody.com/office-lamp#part-2">Try the controls ↗</a></p>
-  <p><sub>2.4.1 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
+  <p><sub>2.4.2 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
 </div>
 
 [![Office Lamp with the desk lamp pinned at 72% and a warm white of 2700 K](portfolio/media/desk.jpg)](https://lukecody.com/office-lamp)

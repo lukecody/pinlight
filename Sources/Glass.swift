@@ -57,7 +57,7 @@ struct GlassPress: ButtonStyle {
 
     override var canBecomeKey: Bool { true }
 
-    init(model: Controller) {
+    init(model: Controller, useSystemGlass: Bool = true) {
         host = PanelHost(rootView: Panel(model: model))
         super.init(contentRect: NSRect(x: 0, y: 0, width: 360, height: 497),
                    styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -73,7 +73,7 @@ struct GlassPress: ButtonStyle {
         host.autoresizingMask = [.width, .height]
         host.sizeChanged = { [weak self] in self?.resize($0) }
         // Resolve the public macOS 26 class at runtime on Macs with an older build SDK.
-        if #available(macOS 26, *),
+        if #available(macOS 26, *), useSystemGlass,
            let type = NSClassFromString("NSGlassEffectView") as? NSView.Type {
             let glass = type.init(frame: host.frame)
             glass.setValue(32.0, forKey: "cornerRadius")
@@ -84,7 +84,16 @@ struct GlassPress: ButtonStyle {
             material.material = .popover
             material.blendingMode = .behindWindow
             material.state = .active
+            // Autoresizing alone can leave the window at the old height when
+            // SwiftUI switches between lights and a shorter settings panel.
+            host.translatesAutoresizingMaskIntoConstraints = false
             material.addSubview(host)
+            NSLayoutConstraint.activate([
+                host.leadingAnchor.constraint(equalTo: material.leadingAnchor),
+                host.trailingAnchor.constraint(equalTo: material.trailingAnchor),
+                host.topAnchor.constraint(equalTo: material.topAnchor),
+                host.bottomAnchor.constraint(equalTo: material.bottomAnchor)
+            ])
             contentView = material
         }
         if let contentView { clipGlass(contentView, radius: 32, continuous: true) }

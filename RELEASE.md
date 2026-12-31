@@ -1,10 +1,12 @@
-# Office Lamp 2.4.1
+# Office Lamp 2.4.2
 
 This public preview adds a universal Mac disk image and fine outline controls. An amber pin marks the active shortcut. The download is ad hoc signed and has not been notarised.
 
 The original one-click switch remains the primary action. The new panel puts colour and brightness alongside device selection. The pin is independent of the selected row.
 
 ## Changes
+
+- Fixed a window sizing issue on the frosted material used before macOS 26. Opening Settings now shrinks the panel and returning to Lights restores its full height. Both window styles have regression tests.
 
 - Switching between Lights and Rooms & zones keeps the window fixed. A single tilted pin replaces the instruction line. Search appears when either section exceeds four rows.
 - The native tests scroll through 120 simulated lights, toggle and pin the last one, and filter 20 groups by name. Physical bridge capacity was not tested.
