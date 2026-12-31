@@ -14,20 +14,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15-intel, macos-26]
+        runner: [macos-15-intel, macos-15, macos-26]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      # Hosted Intel VMs have no usable Metal device for SwiftUI snapshots.
+      - name: Test protocol and controller on Intel
+        if: runner.arch == 'X64'
+        run: ./scripts/test.sh --logic-only
       - name: Test protocol, controller and native panel
+        if: runner.arch == 'ARM64'
         run: ./scripts/test.sh
       - name: Assemble and verify app
-        run: ./build.sh package
+        run: |
+          ./build.sh package
+          cd build
+          shasum -a 256 -c *.zip.sha256
       - name: Smoke test offline captures
+        if: runner.arch == 'ARM64'
         run: |
           "build/Office Lamp.app/Contents/MacOS/OfficeLamp" --capture build/check
           test -s build/check/day.png && test -s build/check/offline.png
-          cd build
-          shasum -a 256 -c *.zip.sha256

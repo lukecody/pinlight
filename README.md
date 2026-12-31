@@ -76,7 +76,7 @@ The panel uses native Liquid Glass on macOS 26 and a frosted material on earlier
 (cd build && shasum -a 256 -c Office-Lamp-*.zip.sha256)
 ```
 
-Tests use an isolated URL protocol and a simulated bridge. An offscreen AppKit window receives mouse events directly. No Hue pairing, physical bulb, accessibility permission or Xcode test target is needed. A macOS GUI session is required for the panel tests. CI runs these checks on a macOS runner.
+Tests use an isolated URL protocol and a simulated bridge. An offscreen AppKit window receives mouse events directly. No Hue pairing, physical bulb, accessibility permission or Xcode test target is needed. A macOS GUI session is required for the panel tests. CI runs the full suite on Apple silicon with macOS 15 and 26. Intel runners build and verify the app and run `./scripts/test.sh --logic-only` because their virtual graphics device cannot render the SwiftUI snapshots.
 
 The package command writes a native-architecture ZIP and SHA-256 checksum under `build/`. Signing is ad hoc by default. Set `SIGN_IDENTITY` to sign with an available identity. For the universal disk image, install [uv](https://docs.astral.sh/uv/) and run `./scripts/dmg.sh`. It builds both architectures, checks the mounted app and writes a checksum in `build/download/`. A notarised release needs an Apple Developer ID. See [release checks](RELEASE.md).
 

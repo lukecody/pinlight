@@ -73,7 +73,9 @@ import SwiftUI
                 if CommandLine.arguments.contains("--film") { try await Walkthrough().run(); exit(0) }
                 try await run()
                 try await protocolChecks()
-                try await PanelTests().run()
+                if !CommandLine.arguments.contains("--logic-only") {
+                    try await PanelTests().run()
+                }
                 print("Passed \(count) checks")
                 exit(0)
             } catch {
