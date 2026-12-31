@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Office Lamp — A light switch for the Mac</title>
+<meta name="description" content="Designing and building a one-click Philips Hue control for the macOS menu bar.">
+<link rel="icon" href="media/icon.png">
+<link rel="stylesheet" href="case.css">
+<link rel="stylesheet" href="media/lamp.css">
+<script defer src="media/lamp.js"></script>
+</head>
+<body>
+<main>
+  <section class="cover" id="top">
+    <header class="wrap"><span>Product design &amp; development</span><span>macOS utility &nbsp; / &nbsp; 2026</span></header>
+    <div class="intro wrap">
+      <h1>Office Lamp<span>.</span></h1>
+      <p>A light switch for the Mac.<br>One click, right where I work.</p>
+    </div>
+    <figure class="film wrap">
+      <div data-scene="desk" data-base="captures/" role="group" aria-label="Switching on the desk lamp"></div>
+      <picture class="ol-fallback">
+        <source media="(max-width: 640px)" srcset="media/portrait.jpg">
+        <img src="media/desk.jpg" alt="A glowing linen table lamp beside the Office Lamp panel set to warm white at 72%.">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="story wrap">
+    <article>
+      <div class="folio">01 &nbsp; / &nbsp; Interaction</div>
+      <h2>One click.<br><em>Which light?</em></h2>
+      <p>The lamp sits next to the keyboard. Its switch should feel just as close. The original menu bar app could toggle it in one click, but changing colour meant navigating submenus.</p>
+      <p>I made the lamp itself a switch. The linen shade glows as I drag across Brightness or Temperature. Pinning keeps the menu bar shortcut on my desk lamp, even while I’m adjusting the bookshelf.</p>
+      <p class="ol-hint">Click the pin beside Bookshelf, then click the bulb in the menu bar to switch it off.</p>
+    </article>
+    <div>
+      <div data-scene="controls" role="group" aria-label="Try the controls with simulated lights"></div>
+      <figure class="paper art ol-fallback">
+        <img id="panel" src="captures/day.png" alt="The desk lamp is pinned and set to 72% brightness.">
+        <figcaption id="note" aria-live="polite">Desk lamp &nbsp; / &nbsp; 2700 K, 72%</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="story wrap ol-directory">
+    <article>
+      <div class="folio">Try it &nbsp; / &nbsp; 120 lights</div>
+      <h2>Finding a light.</h2>
+      <p>Names come straight from Hue. The pin follows the lamp when it’s renamed.</p>
+      <p>Search for Light 120, pin it, then try the menu bar bulb. Switch to Rooms &amp; zones to control six lights at once in this demo.</p>
+    </article>
+    <div data-scene="many" role="group" aria-label="Try 120 lights and 20 groups"></div>
+  </section>
+
+  <section class="night">
+    <div class="story wrap reverse">
+      <article>
+        <div class="folio">02 &nbsp; / &nbsp; Implementation</div>
+        <h2>Who touched<br><em>the switch?</em></h2>
+        <p>Someone can switch a Hue lamp off from their phone while the Mac still thinks it’s on. If the Mac sends another “off” command, the click appears to do nothing.</p>
+        <p>Before toggling, Office Lamp asks the bridge for the current state. It sends only the new power value, leaving brightness and colour alone. During a drag, it combines pending changes and ignores older reads that could move the slider back.</p>
+        <p class="detail">SwiftUI and AppKit &nbsp; · &nbsp; Liquid Glass &nbsp; · &nbsp; Bonjour &nbsp; · &nbsp; Local HTTPS</p>
+      </article>
+      <figure class="art actual">
+        <img src="captures/visual-dark.png" alt="The dark macOS panel shows the desk lamp on at 72% with two other lights below it.">
+        <figcaption>Native window &nbsp; / &nbsp; Simulated lights, dark mode</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="story wrap">
+    <article>
+      <div class="folio">03 &nbsp; / &nbsp; Recovery</div>
+      <h2>Off is different<br><em>from offline.</em></h2>
+      <p>A bulb with no power needs a different answer from a bridge that’s lost its connection. The first gets a wall-switch hint. The second keeps the last known list visible, disables controls and offers a retry.</p>
+      <p>I tested switching and pinning the last of 120 simulated lights, then finding a zone by name. The panel stays put as I search or switch tabs. A read-only check against a real bridge found three lights and one group.</p>
+      <div class="choices" role="group" aria-label="View recovery states">
+        <button data-shot="unreachable" aria-pressed="true">Bulb offline</button>
+        <button data-shot="offline" aria-pressed="false">Bridge offline</button>
+        <button data-shot="setup" aria-pressed="false">Pairing</button>
+      </div>
+    </article>
+    <figure class="art pale">
+      <img src="captures/unreachable.png" alt="A single unreachable desk lamp with guidance to check the wall switch.">
+      <figcaption aria-live="polite">Simulated loss of power at the bulb</figcaption>
+    </figure>
+  </section>
+</main>
+<footer class="wrap">
+  <div><img src="media/icon.png" alt="" width="52" height="52"><strong>Office Lamp</strong></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<script src="case.js"></script>
+</body>
+</html>

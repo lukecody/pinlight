@@ -1,0 +1,43 @@
+.desk {
+  & .ol-set { position:absolute; inset:0; --x:28%; --floor:78%; --source:32%; --height:436px;
+    background:radial-gradient(ellipse at var(--x) var(--source),#514b45,#1b1917 82%) }
+  & .ol-lit { opacity:0; transition:opacity .2s ease-out }
+  & .ol-room { position:absolute; inset:0; transition:opacity .47s ease-out;
+    background:radial-gradient(ellipse 70% 100% at var(--x) var(--source),#ffebba 0%,#e9b66d 26%,#a26236 63%,#5b3727 99%) }
+  & .ol-room::before { content:""; position:absolute; inset:0;
+    background:radial-gradient(ellipse 60% 110% at var(--x) var(--source),#fffff9 0%,#fff0bc8c 46%,transparent 89%);
+    mask-image:conic-gradient(from 0deg at var(--x) var(--source),black 0 47deg,#0001 69deg 105deg,#000d 135deg 225deg,#0001 255deg 291deg,black 313deg);
+    filter:blur(12px) }
+  & .ol-surface { position:absolute; inset:var(--floor) 0 0;
+    background:radial-gradient(ellipse 55% 85% at var(--x) 36%,#fcb76042,transparent),linear-gradient(#1a0c0352,#100804bc) }
+  & .ol-fixture { position:absolute; height:var(--height); aspect-ratio:5/9; left:var(--x); top:var(--floor); transform:translate(-50%,-86%) }
+  & .ol-fixture::before { content:""; position:absolute; inset:93% 18% 0; border-radius:50%; background:#160b02e6; filter:blur(5px); box-shadow:44px 5px 18px #160b02a6 }
+  & .ol-fixture img { position:absolute; inset:0; width:100%; height:100% }
+  & .ol-fixture .ol-lit { filter:saturate(2.8) brightness(1.32) }
+  & [data-lit=true] { opacity:1 }
+  & .ol-panel { position:absolute; width:360px; height:470px; right:128px; top:80px;
+    border-radius:8.89% / 6.81%; backdrop-filter:blur(20px) saturate(135%);
+    filter:drop-shadow(0 22px 40px rgb(0 0 0 / 28%)) drop-shadow(0 3px 6px rgb(0 0 0 / 15%)) }
+  & .ol-panel img { position:absolute; inset:0; width:100%; height:auto }
+  & [data-target=power] { position:absolute; left:81.11%; top:12.98%; width:10%; height:4.68%;
+    border-radius:14px; transition:background .12s }
+  & [data-target=power][data-pressed] { background:#8886 }
+  & [data-layout=compact] {
+    & .ol-set { --x:50%; --floor:32%; --source:14%; --height:246px }
+    & .ol-panel { top:315px; right:19px; width:320px; height:417.78px }
+  }
+}
+
+.ol-column [data-layout=wide] .ol-set { --x:21%; --height:320px; --source:38% }
+.ol-column [data-layout=wide] .ol-panel { top:41px; right:22px }
+
+/* Dip around the tip, then spring back without shifting the hit point. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.desk,.ol-demo) .ss-cursor__press {
+    transition:transform .38s cubic-bezier(.25,1.9,.39,1);
+  }
+  :is(.desk,.ol-demo) .ss-cursor[data-pressed=true] .ss-cursor__press {
+    transform:scale(.8) rotate(-8deg);
+    transition:transform .085s ease-out;
+  }
+}

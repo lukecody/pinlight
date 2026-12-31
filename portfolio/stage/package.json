@@ -1,0 +1,22 @@
+{
+  "name": "office-lamp-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "esbuild scene.tsx --bundle --jsx=automatic --minify --outfile=../../build/scene.js",
+    "film": "npm run check && npm run build && node render.mjs",
+    "live": "esbuild live.tsx --bundle --jsx=automatic --minify --outfile=../media/lamp.js --banner:js=\"/*! React and Stageshow MIT licenses in lamp-LICENSE.txt */\" && cat kit/LICENSE node_modules/react/LICENSE > ../media/lamp-LICENSE.txt"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.58.0",
+    "typescript": "^5.6.3"
+  }
+}
