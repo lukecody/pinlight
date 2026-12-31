@@ -84,7 +84,7 @@ The package command writes a native-architecture ZIP and SHA-256 checksum under 
 
 ## Design and support
 
-[Read the case study](https://lukecody.com/office-lamp) · [Download the PDF](output/pdf/Office-Lamp.pdf) · [Explore the 120-light simulation](https://lukecody.com/office-lamp#part-2)
+[Read the case study](https://lukecody.com/office-lamp) · [Download the PDF](output/pdf/Office-Lamp.pdf) · [Explore the 120-light simulation](https://lukecody.com/office-lamp#many-lights)
 
 [Report an issue](https://github.com/lukecody/office-lamp/issues/new) with your macOS version, app version and steps to reproduce. Remove device names, bridge addresses, IDs and credentials from screenshots and logs.
 

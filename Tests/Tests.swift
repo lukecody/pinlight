@@ -4,7 +4,25 @@ import SwiftUI
     let bridge = SimulatedBridge()
     var failure: HueError?
     var fetchFailure: HueError?
-    var delay = false
+    // Keep a request in flight until the test has made the competing edits.
+    // A timer can expire before a busy runner has even observed the request.
+    var holdRead = false
+    var holdWrite = false
+    var pendingRead: CheckedContinuation<Void, Never>?
+    var pendingWrite: CheckedContinuation<Void, Never>?
+
+    func finishRead() {
+        holdRead = false
+        pendingRead?.resume()
+        pendingRead = nil
+    }
+
+    func finishWrite() {
+        holdWrite = false
+        pendingWrite?.resume()
+        pendingWrite = nil
+    }
+
     var writes: [(Target, Patch)] = []
     var outstanding = 0
     var peak = 0
@@ -12,7 +30,7 @@ import SwiftUI
     func fetch() async throws -> [Light] {
         if let fetchFailure { throw fetchFailure }
         let snapshot = bridge.lights
-        if delay { try await Task.sleep(nanoseconds: 190_000_000) }
+        if holdRead { await withCheckedContinuation { pendingRead = $0 } }
         return snapshot
     }
 
@@ -21,7 +39,7 @@ import SwiftUI
         outstanding += 1
         peak = max(peak, outstanding)
         defer { outstanding -= 1 }
-        try await Task.sleep(nanoseconds: 15_000_000)
+        if holdWrite { await withCheckedContinuation { pendingWrite = $0 } }
         if let failure { throw failure }
         try await bridge.set(edit, for: target)
     }
@@ -39,12 +57,12 @@ import SwiftUI
         catch { check(error as? HueError == issue, "wrong bridge error", line: line) }
     }
 
-    static func waitUntil(_ condition: () -> Bool) async throws {
+    static func waitUntil(file: StaticString = #fileID, line: UInt = #line, _ condition: () -> Bool) async throws {
         for _ in 0..<350 {
             if condition() { return }
             try await Task.sleep(nanoseconds: 10_000_000)
         }
-        fatalError("Timed out waiting for controller to settle")
+        fatalError("Timed out after \(count) checks", file: file, line: line)
     }
 
     static func main() {
@@ -130,19 +148,21 @@ import SwiftUI
         controller.leftClick()
         try await waitUntil { !controller.busy }
         check(probe.writes.count == 1, "even click parity")
-        probe.delay = true
+        probe.holdRead = true
+        probe.holdWrite = true
         let stale = Task { await controller.reload() }
-        try await waitUntil { controller.reading }
+        try await waitUntil { probe.pendingRead != nil }
         controller.send(.brightness(25), to: one)
-        try await waitUntil { probe.outstanding > 0 }
+        try await waitUntil { probe.pendingWrite != nil }
         for value in 1...100 { controller.send(.brightness(value), to: one) }
         controller.send(Patch(on: true, ct: 333), to: one)
+        probe.finishRead()
         await stale.value
         check(controller.pinned?.percent == 100, "ignore stale poll")
+        probe.finishWrite()
         try await waitUntil { !controller.busy && !controller.reading }
         check(probe.writes.count == 3 && probe.writes.last?.1.ct == 333 && probe.writes.last?.1.bri == 254, "coalesce drag")
         check(probe.peak == 1, "no overlapping writes")
-        probe.delay = false
         probe.failure = .rejected
         controller.send(Patch(on: false), to: one)
         try await waitUntil { !controller.busy && !controller.reading }
@@ -165,13 +185,14 @@ import SwiftUI
         check(probe.writes.map(\.0) == [one, group, one], "ordered across group edits")
         check(probe.writes.first?.1 == .brightness(1), "last of 10,000 values wins")
         check(probe.bridge.lights[0].on && !probe.bridge.lights[1].on, "room followed by member")
-        probe.delay = true
+        probe.holdRead = true
         let prior = probe.writes.count
         controller.leftClick()
+        try await waitUntil { probe.pendingRead != nil }
         controller.pin(group)
+        probe.finishRead()
         try await waitUntil { !controller.busy }
         check(probe.writes.count == prior, "pin changed during toggle")
-        probe.delay = false
         controller.pin(one)
         probe.bridge.lights[0].reachable = false
         var offeredPanel = false
