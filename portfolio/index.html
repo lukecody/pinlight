@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Office Lamp — A light switch for the Mac</title>
+<title>Pinlight — A light switch for the Mac</title>
 <meta name="description" content="Designing and building a one-click Philips Hue control for the macOS menu bar.">
 <link rel="icon" href="media/icon.png">
 <link rel="stylesheet" href="case.css">
@@ -16,14 +16,14 @@
   <section class="cover" id="top">
     <header class="wrap"><span>Product design &amp; development</span><span>macOS utility &nbsp; / &nbsp; 2026</span></header>
     <div class="intro wrap">
-      <h1>Office Lamp<span>.</span></h1>
+      <h1>Pinlight<span>.</span></h1>
       <p>A light switch for the Mac.<br>One click, right where I work.</p>
     </div>
     <figure class="film wrap">
       <div data-scene="desk" data-base="captures/" role="group" aria-label="Switching on the desk lamp"></div>
       <picture class="ol-fallback">
         <source media="(max-width: 640px)" srcset="media/portrait.jpg">
-        <img src="media/desk.jpg" alt="A glowing linen table lamp beside the Office Lamp panel set to warm white at 72%.">
+        <img src="media/desk.jpg" alt="A glowing linen table lamp beside the Pinlight panel set to warm white at 72%.">
       </picture>
     </figure>
   </section>
@@ -61,7 +61,7 @@
         <div class="folio">02 &nbsp; / &nbsp; Implementation</div>
         <h2>Who touched<br><em>the switch?</em></h2>
         <p>Someone can switch a Hue lamp off from their phone while the Mac still thinks it’s on. If the Mac sends another “off” command, the click appears to do nothing.</p>
-        <p>Before toggling, Office Lamp asks the bridge for the current state. It sends only the new power value, leaving brightness and colour alone. During a drag, it combines pending changes and ignores older reads that could move the slider back.</p>
+        <p>Before toggling, Pinlight asks the bridge for the current state. It sends only the new power value, leaving brightness and colour alone. During a drag, it combines pending changes and ignores older reads that could move the slider back.</p>
         <p class="detail">SwiftUI and AppKit &nbsp; · &nbsp; Liquid Glass &nbsp; · &nbsp; Bonjour &nbsp; · &nbsp; Local HTTPS</p>
       </article>
       <figure class="art actual">
@@ -90,7 +90,7 @@
   </section>
 </main>
 <footer class="wrap">
-  <div><img src="media/icon.png" alt="" width="52" height="52"><strong>Office Lamp</strong></div>
+  <div><img src="media/icon.png" alt="" width="52" height="52"><strong>Pinlight</strong></div>
   <a href="#top">Back to top ↑</a>
 </footer>
 <script src="case.js"></script>

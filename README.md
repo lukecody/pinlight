@@ -1,24 +1,24 @@
 <div align="center">
   <img src="portfolio/media/icon.png" width="92" alt="">
-  <h1>Office Lamp</h1>
+  <h1>Pinlight</h1>
   <p><strong>Philips Hue controls for the Mac menu bar</strong></p>
   <p>Pin a light, room or zone. Click the bulb to switch it. Right-click to dim it.</p>
-  <p><a href="https://github.com/lukecody/office-lamp/releases/latest/download/Office-Lamp.dmg"><strong>Download for Mac ↓</strong></a> · <a href="https://lukecody.github.io/office-lamp/#install">Installation guide</a> · <a href="https://lukecody.com/office-lamp#part-2">Try the controls ↗</a></p>
-  <p><sub>2.4.4 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
+  <p><a href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg"><strong>Download for Mac ↓</strong></a> · <a href="https://lukecody.github.io/pinlight/#install">Installation guide</a> · <a href="https://lukecody.com/pinlight#part-2">Try the controls ↗</a></p>
+  <p><sub>2.5.0 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
 </div>
 
-[![Office Lamp with the desk lamp pinned at 72% and a warm white of 2700 K](portfolio/media/desk.jpg)](https://lukecody.com/office-lamp)
+[![Pinlight with the desk lamp pinned at 72% and a warm white of 2700 K](portfolio/media/desk.jpg)](https://lukecody.com/pinlight)
 
 ## Install and pair
 
-This free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block it on first launch. Read [Apple’s guidance](https://support.apple.com/en-us/102445) or [build from source](#try-it-locally). You can [try the interactive demo](https://lukecody.com/office-lamp#part-2) without installing anything.
+This free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block it on first launch. Read [Apple’s guidance](https://support.apple.com/en-us/102445) or [build from source](#try-it-locally). You can [try the interactive demo](https://lukecody.com/pinlight#part-2) without installing anything.
 
-1. [Download Office-Lamp.dmg](https://github.com/lukecody/office-lamp/releases/latest/download/Office-Lamp.dmg), open it and drag **Office Lamp** to **Applications**. Quit any older copy first.
-2. Open Office Lamp from Applications. Look for the bulb in your Mac menu bar.
+1. [Download Pinlight.dmg](https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg), open it and drag **Pinlight** to **Applications**. If you’re upgrading, quit the previous app first. Once Pinlight opens with your saved shortcut, you can remove the older app from Applications.
+2. Open Pinlight from Applications. Look for the bulb in your Mac menu bar.
 3. Connect to the same network as your Hue Bridge. Choose **Find bridge** and allow Local Network access when asked.
 4. Press the round button on the bridge and click **Pair** within 30 seconds. Click the pin next to your favourite light.
 
-Office Lamp uses one local Philips Hue Bridge at a time. Bluetooth-only bulbs need to be added to a bridge first. [Release notes and SHA-256 checksum](https://github.com/lukecody/office-lamp/releases/latest)
+Pinlight uses one local Philips Hue Bridge at a time. Bluetooth-only bulbs need to be added to a bridge first. [Release notes and SHA-256 checksum](https://github.com/lukecody/pinlight/releases/latest)
 
 ## Keep one light a click away
 
@@ -56,13 +56,13 @@ The app uses the local Hue HTTPS API and Bonjour. It checks the certificate chai
 With macOS 13 or later and a Swift 6 toolchain, run the native app against simulated lights. No package dependencies or Hue hardware are needed for the demo.
 
 ```sh
-git clone https://github.com/lukecody/office-lamp.git
-cd office-lamp
+git clone https://github.com/lukecody/pinlight.git
+cd pinlight
 ./build.sh
-"build/Office Lamp.app/Contents/MacOS/OfficeLamp" --demo
+"build/Pinlight.app/Contents/MacOS/Pinlight" --demo
 ```
 
-Demo mode leaves saved bridge settings, the login Keychain and login items alone. Quit from Settings. To install your local build, quit any running copy, run `./build.sh install` and open `~/Applications/Office Lamp.app`. The previous copy in that folder is backed up under `build/`.
+Demo mode leaves saved bridge settings, the login Keychain and login items alone. Quit from Settings. To install your local build, quit any running copy, run `./build.sh install` and open `~/Applications/Pinlight.app`. The previous copy in that folder is backed up under `build/`.
 
 The panel uses native Liquid Glass on macOS 26 and a frosted material on earlier systems. It follows system appearance, contrast, transparency and motion settings.
 
@@ -73,7 +73,7 @@ The panel uses native Liquid Glass on macOS 26 and a frosted material on earlier
 ```sh
 ./scripts/test.sh
 ./build.sh package
-(cd build && shasum -a 256 -c Office-Lamp-*.zip.sha256)
+(cd build && shasum -a 256 -c Pinlight-*.zip.sha256)
 ```
 
 Tests use an isolated URL protocol and a simulated bridge. An offscreen AppKit window receives mouse events directly. No Hue pairing, physical bulb, accessibility permission or Xcode test target is needed. A macOS GUI session is required for the panel tests. CI runs the full suite on Apple silicon with macOS 15 and 26. Intel runners build and verify the app and run `./scripts/test.sh --logic-only` because their virtual graphics device cannot render the SwiftUI snapshots.
@@ -84,8 +84,8 @@ The package command writes a native-architecture ZIP and SHA-256 checksum under 
 
 ## Design and support
 
-[Read the case study](https://lukecody.com/office-lamp) · [Download the PDF](output/pdf/Office-Lamp.pdf) · [Explore the 120-light simulation](https://lukecody.com/office-lamp#many-lights)
+[Read the case study](https://lukecody.com/pinlight) · [Download the PDF](output/pdf/Pinlight.pdf) · [Explore the 120-light simulation](https://lukecody.com/pinlight#many-lights)
 
-[Report an issue](https://github.com/lukecody/office-lamp/issues/new) with your macOS version, app version and steps to reproduce. Remove device names, bridge addresses, IDs and credentials from screenshots and logs.
+[Report an issue](https://github.com/lukecody/pinlight/issues/new) with your macOS version, app version and steps to reproduce. Remove device names, bridge addresses, IDs and credentials from screenshots and logs.
 
-Designed and built by [Luke Carr](https://lukecody.com). Office Lamp is an independent project unaffiliated with Philips Hue or Apple.
+Designed and built by [Luke Carr](https://lukecody.com). Pinlight is an independent project unaffiliated with Philips Hue or Apple.

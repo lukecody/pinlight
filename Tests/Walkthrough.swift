@@ -99,7 +99,7 @@ import SwiftUI
             ZStack(alignment: .topLeading) {
                 Color(red: 0.969, green: 0.957, blue: 0.928)
                 VStack(alignment: .leading, spacing: 0) {
-                    Label("Office Lamp", systemImage: "lamp.table.fill").font(.system(size: 17, weight: .semibold))
+                    Label("Pinlight", systemImage: "lamp.table.fill").font(.system(size: 17, weight: .semibold))
                     Spacer()
                     Text("0\(chapter + 1)   /   04").font(.system(size: 14, weight: .medium, design: .monospaced))
                         .foregroundStyle(Color(red: 0.68, green: 0.25, blue: 0.03))

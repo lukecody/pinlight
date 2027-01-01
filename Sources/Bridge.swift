@@ -199,7 +199,7 @@ final class Bridge: Lighting {
     }
 
     func register() async throws -> String {
-        let body = try JSONEncoder().encode(["devicetype": "office_lamp#mac"])
+        let body = try JSONEncoder().encode(["devicetype": "pinlight#mac"])
         let data = try await call("/api", method: "POST", body: body)
         guard let items = try JSONSerialization.jsonObject(with: data) as? [[String: [String: String]]],
               let user = items.first?["success"]?["username"], Self.validKey(user) else { throw HueError.invalid }

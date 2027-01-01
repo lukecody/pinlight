@@ -43,12 +43,12 @@ import AppKit
         let symbol = unavailable ? "lightbulb.slash" : lit ? "lightbulb.fill" : "lightbulb"
         let description: String
         if unavailable {
-            description = model.message ?? (light.map { "\($0.name) · Offline" } ?? "Office Lamp · Click to set up")
+            description = model.message ?? (light.map { "\($0.name) · Offline" } ?? "Pinlight · Click to set up")
         } else if let light {
             let level = light.on ? light.percent.map { " · \($0)%" } ?? "" : ""
             description = "\(light.name) · \(lit ? "On" : "Off")\(level)"
         } else {
-            description = model.shortcut == nil ? "Office Lamp · Open controls" : "Office Lamp · Checking light"
+            description = model.shortcut == nil ? "Pinlight · Open controls" : "Pinlight · Checking light"
         }
         let tip = (model.demo ? "Demo · " : "") + description
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: tip)

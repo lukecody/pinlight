@@ -13,8 +13,8 @@ func label(_ text: String, _ y: CGFloat, _ font: NSFont) {
     ])
     line.draw(at: NSPoint(x: (size.width - line.size().width) / 2, y: y))
 }
-label("Office Lamp", 290, .systemFont(ofSize: 27, weight: .semibold))
-label("Drag Office Lamp to Applications", 263, .systemFont(ofSize: 16))
+label("Pinlight", 290, .systemFont(ofSize: 27, weight: .semibold))
+label("Drag Pinlight to Applications", 263, .systemFont(ofSize: 16))
 let arrow = NSBezierPath()
 arrow.move(to: .init(x: 282, y: 180))
 arrow.line(to: .init(x: 358, y: 180))

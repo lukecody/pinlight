@@ -40,7 +40,7 @@ struct Panel: View {
                 } else {
                     Image(systemName: "lamp.table").font(.system(size: 16, weight: .light)).foregroundColor(accent)
                 }
-                let title = model.page == .settings ? "Settings" : model.page == .lights ? model.selected?.name ?? "Office Lamp" : "Office Lamp"
+                let title = model.page == .settings ? "Settings" : model.page == .lights ? model.selected?.name ?? "Pinlight" : "Pinlight"
                 Text(title).font(.system(size: 17, weight: .semibold)).lineLimit(1).help(title)
                 if model.demo && interactive { Text("Demo").foregroundStyle(muted).font(.caption) }
                 Spacer()
@@ -48,7 +48,7 @@ struct Panel: View {
                     icon("arrow.clockwise", "Refresh lights") { model.refresh() }.disabled(model.reading || model.busy)
                     icon("gearshape", "Settings") { model.page = .settings }
                 } else {
-                    icon("power", "Quit Office Lamp") { NSApp.terminate(nil) }
+                    icon("power", "Quit Pinlight") { NSApp.terminate(nil) }
                 }
             }.frame(height: 22).padding(.horizontal, 2).zIndex(1)
             if let message = model.message {
@@ -333,7 +333,7 @@ struct Panel: View {
             Divider().overlay(ink.opacity(0.1))
             Text("Click the menu bar lamp to toggle your pinned light. Right-click or Control-click to open this panel.")
                 .foregroundStyle(muted).fixedSize(horizontal: false, vertical: true)
-            Button("Quit Office Lamp") { NSApp.terminate(nil) }.buttonStyle(.plain).keyboardShortcut("q")
+            Button("Quit Pinlight") { NSApp.terminate(nil) }.buttonStyle(.plain).keyboardShortcut("q")
         }.frame(maxWidth: .infinity, alignment: .leading).padding(16).background(tile, in: surface).overlay(GlassRim(shape: surface, strength: 0.6))
     }
 

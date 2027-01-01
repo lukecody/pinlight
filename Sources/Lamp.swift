@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The three registered LIANTRAL renders from Luke's Office Lamp case study.
+/// The three registered LIANTRAL renders from Luke's Pinlight case study.
 struct Lamp: View {
     let tint: Color
     var intensity: Double = 1

@@ -3,7 +3,7 @@ import type { Act } from './kit/act'
 import { glide, tap } from './motion'
 import './scene.css'
 
-// Adapted from Benji Taylor's Stageshow close-up. The UI comes from Office Lamp's
+// Adapted from Benji Taylor's Stageshow close-up. The UI comes from Pinlight's
 // native capture command, so even the smallest labels track the shipping view.
 type Scene = { on: boolean }
 const initial = { on: false }

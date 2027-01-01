@@ -4,7 +4,7 @@ import SwiftUI
     @MainActor static func main() throws {
         _ = NSApplication.shared
         let renderer = ImageRenderer(content: AppIcon())
-        let output = URL(fileURLWithPath: "build/OfficeLamp.iconset")
+        let output = URL(fileURLWithPath: "build/Pinlight.iconset")
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
         for points in [16, 32, 128, 256, 512] {
             for scale in 1...2 {

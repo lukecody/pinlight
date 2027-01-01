@@ -1,4 +1,4 @@
-# Office Lamp rehearsal
+# Pinlight rehearsal
 
 The starting point was Benji Taylor’s Stageshow 1.1.1 close-up example. I kept its measured target, large cursor, switch gesture and payoff hold. The native panel exports replace the settings window. The original LIANTRAL renders crossfade in sync with the power button. CSS gradients model the light on the wall and table.
 

@@ -35,7 +35,7 @@ private final class FixtureProtocol: URLProtocol {
         var status = 200
         let reply: String
         switch (request.httpMethod, url.path) {
-        case ("POST", "/api") where payload()["devicetype"] as? String == "office_lamp#mac":
+        case ("POST", "/api") where payload()["devicetype"] as? String == "pinlight#mac":
             reply = url.host == "waiting.local" ? #"[{"error":{"type":101}}]"#
                                                 : #"[{"success":{"username":"fixture"}}]"#
         case ("GET", "/api/fixture/lights"): reply = #"{"1":\#(lamp)}"#

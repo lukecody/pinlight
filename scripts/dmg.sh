@@ -4,16 +4,16 @@ cd "${0:A:h:h}"
 ./build.sh universal
 mkdir -p build/download
 swift scripts/Installer.swift
-uvx --from 'dmgbuild==1.6.7' dmgbuild -s scripts/dmg.py 'Office Lamp' build/download/Office-Lamp.dmg
+uvx --from 'dmgbuild==1.6.7' dmgbuild -s scripts/dmg.py 'Pinlight' build/download/Pinlight.dmg
 cd build/download
-hdiutil verify Office-Lamp.dmg
+hdiutil verify Pinlight.dmg
 mount=$(mktemp -d "$PWD/mount.XXXXXX")
-hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" Office-Lamp.dmg
+hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$mount" Pinlight.dmg
 trap 'hdiutil detach "$mount"; rmdir "$mount"' EXIT
-app="$mount/Office Lamp.app"
+app="$mount/Pinlight.app"
 test -L "$mount/Applications"
-lipo "$app/Contents/MacOS/OfficeLamp" -verify_arch arm64 x86_64
+lipo "$app/Contents/MacOS/Pinlight" -verify_arch arm64 x86_64
 codesign --verify --deep --strict "$app"
-"$app/Contents/MacOS/OfficeLamp" --capture "$PWD/smoke"
+"$app/Contents/MacOS/Pinlight" --capture "$PWD/smoke"
 test -s smoke/day.png && test -s smoke/offline.png
-shasum -a 256 Office-Lamp.dmg > SHA256SUMS
+shasum -a 256 Pinlight.dmg > SHA256SUMS

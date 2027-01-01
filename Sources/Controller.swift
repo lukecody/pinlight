@@ -242,7 +242,7 @@ final class Controller: NSObject, ObservableObject {
             if enabled { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             login = SMAppService.mainApp.status == .enabled
             if SMAppService.mainApp.status == .requiresApproval {
-                message = "Allow Office Lamp in System Settings → Login Items."
+                message = "Allow Pinlight in System Settings → Login Items."
             }
         } catch { message = "Couldn’t update Login Items. Check System Settings." }
     }

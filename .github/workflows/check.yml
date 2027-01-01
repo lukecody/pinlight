@@ -1,4 +1,4 @@
-name: Check Office Lamp
+name: Check Pinlight
 on:
   push:
     branches: [main]
@@ -36,5 +36,5 @@ jobs:
       - name: Smoke test offline captures
         if: runner.arch == 'ARM64'
         run: |
-          "build/Office Lamp.app/Contents/MacOS/OfficeLamp" --capture build/check
+          "build/Pinlight.app/Contents/MacOS/Pinlight" --capture build/check
           test -s build/check/day.png && test -s build/check/offline.png

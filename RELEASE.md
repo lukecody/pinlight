@@ -1,6 +1,6 @@
-# Office Lamp 2.4.4
+# Pinlight 2.5.0
 
-This public preview adds a universal Mac disk image and fine outline controls. An amber pin marks the active shortcut. The download is ad hoc signed and has not been notarised.
+The app is now called Pinlight. Existing installations keep their Hue Bridge pairing and pinned shortcut. An amber pin marks the active shortcut. The download is ad hoc signed and has not been notarised.
 
 The original one-click switch remains the primary action. The new panel puts colour and brightness alongside device selection. The pin is independent of the selected row.
 

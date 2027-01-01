@@ -23,7 +23,7 @@ try {
     await checkControls(page,width)
     if (width === 1440 || width === 390) {
       await page.screenshot({path:'../../build/page-'+width+'.png',fullPage:true})
-      if (width === 1440) await page.pdf({path:'../../output/pdf/Office-Lamp.pdf',printBackground:true,preferCSSPageSize:true})
+      if (width === 1440) await page.pdf({path:'../../output/pdf/Pinlight.pdf',printBackground:true,preferCSSPageSize:true})
       for (const button of await page.locator('[data-shot]').all()) {
         if (width < 450) await button.tap()
         else await button.click()

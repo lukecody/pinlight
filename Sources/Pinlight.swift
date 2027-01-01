@@ -61,7 +61,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct OfficeLamp {
+struct Pinlight {
     @MainActor static func main() {
         let args = Array(CommandLine.arguments.dropFirst())
         if args.first == "--login-item" {

@@ -8,7 +8,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const html = resolve('../../build/scene.html')
-await writeFile(html, '<!doctype html><html lang="en"><meta charset="utf-8"><style>body{margin:0;background:#111}</style><title>Office Lamp</title><link rel="stylesheet" href="scene.css"><div id="root"></div><script src="scene.js"></script></html>')
+await writeFile(html, '<!doctype html><html lang="en"><meta charset="utf-8"><style>body{margin:0;background:#111}</style><title>Pinlight</title><link rel="stylesheet" href="scene.css"><div id="root"></div><script src="scene.js"></script></html>')
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true })
 const url = pathToFileURL(html).href
 try {

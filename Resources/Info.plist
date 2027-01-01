@@ -3,21 +3,21 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>Office Lamp</string>
+	<string>Pinlight</string>
 	<key>CFBundleExecutable</key>
-	<string>OfficeLamp</string>
+	<string>Pinlight</string>
 	<key>CFBundleIconFile</key>
-	<string>OfficeLamp</string>
+	<string>Pinlight</string>
 	<key>CFBundleIdentifier</key>
 	<string>local.officelamp</string>
 	<key>CFBundleName</key>
-	<string>Office Lamp</string>
+	<string>Pinlight</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>2.4.4</string>
+	<string>2.5.0</string>
 	<key>CFBundleVersion</key>
-	<string>11</string>
+	<string>12</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>13.0</string>
 	<key>LSUIElement</key>
@@ -27,6 +27,6 @@
 		<string>_hue._tcp</string>
 	</array>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>Office Lamp talks to your Philips Hue bridge to switch your lamp on and off.</string>
+	<string>Pinlight talks to your Philips Hue bridge to switch your lamp on and off.</string>
 </dict>
 </plist>

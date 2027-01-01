@@ -1,4 +1,4 @@
-# Office Lamp portfolio
+# Pinlight portfolio
 
 Open [index.html](index.html) locally. Both Stageshow animations loop offline while visible. The first switches the lamp on and off. The second moves the pin and uses the menu bar shortcut. Click, drag or tap a pin to take over. A separate searchable panel lets you try 120 lights and 20 groups. Stop holds the displayed values. Play starts the walkthrough again. Reduced motion opens on the result and leaves the controls interactive. Print and JavaScript-free views use stills.
 
@@ -6,7 +6,7 @@ For a static site, keep the HTML, both case files and the media and captures fol
 
 | Asset | Use |
 | --- | --- |
-| [Four-page PDF](../output/pdf/Office-Lamp.pdf) | Send a compact case study |
+| [Four-page PDF](../output/pdf/Pinlight.pdf) | Send a compact case study |
 | [Desk still](media/desk.jpg) · [portrait still](media/portrait.jpg) | Cover, project card or reduced-motion poster |
 | [Desk film](media/desk.mp4) · [portrait film](media/portrait.mp4) | Earlier silent 7.57-second loop with a staged lighting change |
 | [Control walkthrough](media/controls.mp4) | Earlier 15-second demo of power, dimming, colour and pinning |
@@ -27,7 +27,7 @@ The remaining captures use simulated devices. The control film dispatches AppKit
 ./build.sh
 ./scripts/test.sh
 ./scripts/capture-window.sh
-"build/Office Lamp.app/Contents/MacOS/OfficeLamp" --capture build/panels
+"build/Pinlight.app/Contents/MacOS/Pinlight" --capture build/panels
 ./scripts/walkthrough.sh
 ```
 
