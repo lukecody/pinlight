@@ -27,3 +27,7 @@ The 1440px and 390px runs passed the Stageshow rehearsal gate. The live sampler 
 ## Large household
 
 The directory demo models 120 simulated lights and 20 groups of six. Search and tabs change only the visible rows. The shortcut, selection and remembered levels stay with their original targets. Tests exercise touch, keyboard, pin dragging, the final light, search with no matches and group power. White, Colour and Room remain native captures in the public gallery.
+
+## Share card and silent loop
+
+The dedicated 1280 × 640 frame reuses the close-up desk scene, with extra clearance on the right for the panel. The 30 fps virtual clock captured 246 source frames between switch-on marks. The export plays that complete cycle over 300 frames at 30 fps. The layout gate passed. Its real-time motion sampler had gaps, so the exported film was also checked as a contact sheet. The social poster shows the lit result with no cursor. On the product page playback is opt-in, with native controls, a static poster and looping enabled.

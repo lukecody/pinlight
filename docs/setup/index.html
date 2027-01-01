@@ -15,7 +15,9 @@
 <meta property="og:title" content="How to control Philips Hue lights on a Mac">
 <meta property="og:description" content="Pair a Hue Bridge, put your favourite light in the menu bar and troubleshoot common connection problems.">
 <meta property="og:url" content="https://lukecody.github.io/pinlight/setup/">
-<meta property="og:image" content="https://lukecody.github.io/pinlight/desk.jpg">
+<meta property="og:image" content="https://lukecody.github.io/pinlight/pinlight.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="A desk lamp beside its controls in Pinlight for Mac">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
@@ -43,7 +45,7 @@
     <h1>How to control <span class="keep">Philips Hue</span> lights on <span class="keep">a Mac</span><span>.</span></h1>
     <p>Install Pinlight, pair your Hue Bridge and pin a light to the menu bar. After that, one click switches it on or off. Right-click the bulb to dim it, change white temperature or pick a colour.</p>
     <p>You’ll need macOS 13 or later, a Philips Hue Bridge on the same network as your Mac and at least one light already added to that bridge. Pinlight doesn’t pair directly with Bluetooth bulbs.</p>
-    <div class="links"><a class="button" href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg">Download for Mac ↓</a><a href="#troubleshooting">Troubleshooting</a></div>
+    <div class="links"><a class="button" href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg">Download for Mac ↓</a><a href="#homebrew">Homebrew</a><a href="#troubleshooting">Troubleshooting</a></div>
   </section>
   <section class="step" id="install">
     <div>
@@ -53,6 +55,15 @@
       <a href="https://github.com/lukecody/pinlight/releases/latest">Release notes and SHA-256 checksum ↗</a>
     </div>
     <div class="step-art"><img src="../desk.jpg" width="2112" height="1260" alt="Pinlight’s menu bar panel with power, brightness and temperature controls"></div>
+  </section>
+  <section class="brew" id="homebrew">
+    <h2>Install with Homebrew</h2>
+    <p>Use this instead of dragging the disk image into Applications. Check the <a href="https://github.com/lukecody/pinlight/blob/main/Casks/pinlight.rb">cask and release checksum</a> before trusting it. The second command trusts only Pinlight. If your version of Homebrew predates <code>brew trust</code>, skip that line.</p>
+    <pre><code>brew tap lukecody/pinlight https://github.com/lukecody/pinlight.git
+brew trust --cask lukecody/pinlight/pinlight
+brew install --cask lukecody/pinlight/pinlight</code></pre>
+    <p>This installs the same unnotarised preview. Open Pinlight from Applications, then follow step 2. If you already have a manual copy, stick with manual updates to avoid two copies.</p>
+    <p>To update a Homebrew install, quit Pinlight, then run <code>brew update</code> followed by <code>brew upgrade --cask lukecody/pinlight/pinlight</code>.</p>
   </section>
   <section class="step" id="pair">
     <div>
@@ -78,6 +89,7 @@
   </section>
   <section class="faq" id="troubleshooting">
     <h2>Troubleshooting</h2>
+    <details id="no-phone"><summary>Can I turn off the lights without my phone?</summary><p>Yes. After pairing the bridge, pin the light you want to switch. If the bulb in your Mac menu bar is filled, click it once to turn the light off. For the whole room, pin the room first. An outline means off, so clicking again turns it on.</p><p>If you only have a Bluetooth bulb, <a href="../mac-apps/">compare Mac apps by connection type</a>.</p></details>
     <details open id="bridge-not-found"><summary>Why can’t my Mac find the Hue Bridge?</summary><p>Check that the bridge is powered and connected to your router. Make sure your Mac is on the same network. Guest Wi-Fi can isolate devices. On Macs with a Local Network section, check System Settings → Privacy &amp; Security → Local Network and allow Pinlight. Try <strong>Find bridge</strong> again.</p></details>
     <details id="pair-again"><summary>How do I pair again if access expires?</summary><p>Right-click the bulb, open Settings and choose <strong>Pair with a bridge…</strong> if you’re not already on the setup screen. Find the bridge before pressing its button, then click Pair within 30 seconds.</p></details>
     <details id="offline"><summary>Why does one light show as offline?</summary><p>Check the wall switch. The bulb needs power to receive commands. Once it has power, refresh the panel and check whether the light also responds in Hue.</p></details>

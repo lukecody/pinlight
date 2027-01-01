@@ -1,10 +1,10 @@
 <div align="center">
   <img src="docs/icon.png" width="86" alt="">
-  <h1>Pinlight · Philips Hue for Mac</h1>
-  <p><strong>Control Philips Hue lights from your Mac menu bar.</strong><br>Pin a light, room or zone. Click the bulb to switch it on or off. Right-click to dim it.</p>
+  <h1>Pinlight — Philips Hue for Mac</h1>
+  <p><strong>Your favourite light, one click away.</strong><br>Control Philips Hue from your Mac menu bar. Click to switch a light, room or zone. Right-click to dim it.</p>
   <p><a href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg"><img src="docs/download.svg" alt="Download Pinlight for Mac (.dmg)" width="238" height="48"></a></p>
   <p>Free preview · macOS 13+ · Apple silicon and Intel · Hue Bridge required</p>
-  <p><a href="https://lukecody.com/pinlight#part-2">Try the interactive demo</a> · <a href="https://lukecody.github.io/pinlight/setup/">Setup guide</a> · <a href="https://github.com/lukecody/pinlight/releases/latest">Release notes and checksum</a></p>
+  <p><a href="https://lukecody.com/pinlight#part-2">Try the interactive demo</a> · <a href="https://lukecody.github.io/pinlight/setup/">Setup guide</a> · <a href="#homebrew">Homebrew</a> · <a href="https://github.com/lukecody/pinlight/releases/latest">Release notes and checksum</a></p>
 </div>
 
 [![Pinlight showing a desk lamp pinned at 72% brightness and 2700 K beside the real lamp](docs/desk.jpg)](https://lukecody.github.io/pinlight/)
@@ -23,6 +23,18 @@ Pinlight is a native macOS menu bar app that talks directly to your Philips Hue 
 The free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block it on first launch. Read [Apple’s guidance](https://support.apple.com/en-us/102445) or [build from source](#try-it-locally).
 
 [See setup screenshots](https://lukecody.github.io/pinlight/setup/) · [Troubleshoot a missing bridge](https://lukecody.github.io/pinlight/setup/#troubleshooting) · [Try without hardware](https://lukecody.com/pinlight#part-2)
+
+### Homebrew
+
+Prefer the terminal? Review the [Pinlight cask](Casks/pinlight.rb) first. The second command trusts just this cask on recent Homebrew versions. Skip that line if your version predates `brew trust`.
+
+```sh
+brew tap lukecody/pinlight https://github.com/lukecody/pinlight.git
+brew trust --cask lukecody/pinlight/pinlight
+brew install --cask lukecody/pinlight/pinlight
+```
+
+This installs the same preview as the disk image. Choose one installation method to avoid duplicate copies. See [upgrades and troubleshooting](https://lukecody.github.io/pinlight/setup/#homebrew).
 
 ## One click for your favourite light
 
@@ -43,6 +55,8 @@ The amber pin marks your shortcut. Selecting another row lets you adjust that li
 | Drag across Temperature | Change the white temperature within the range reported by Hue |
 | Choose a swatch | Apply a white temperature or colour supported by the selected light |
 | Open Settings | Manage launch at login, start pairing or quit |
+
+[Watch the 10-second demo](https://lukecody.github.io/pinlight/pinlight.mp4) · [Compare Philips Hue apps for Mac](https://lukecody.github.io/pinlight/mac-apps/)
 
 ## Compatibility and privacy
 

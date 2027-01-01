@@ -47,3 +47,7 @@ node check-page.mjs
 ```
 
 Run `npm run film` separately to export new MP4 loops. The PDF is created from the same HTML with print styles. The web checks cover widths from 320 to 1440 pixels, image decoding, matching frames across loop boundaries, playback controls, takeover mid-script, range drags, pinning, keyboard controls, touch, tab changes and reduced-motion startup. See the [rehearsal notes](stage/REHEARSAL.md).
+
+### Product share assets
+
+From `portfolio/stage`, run `npm run build && node share.mjs` with the same headless browser and FFmpeg setup as above. The [link preview](../docs/pinlight.png) and [10-second silent loop](../docs/pinlight.mp4) use the native panel captures and the desk scene. The dim and lit states are simulated. Use `node share.mjs --still` for just the artwork.

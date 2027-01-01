@@ -1,0 +1,19 @@
+name: Pinlight downloads
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 8 * * *'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Record public release totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/downloads.sh >> "$GITHUB_STEP_SUMMARY"

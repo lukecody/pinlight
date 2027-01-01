@@ -12,6 +12,8 @@ The preview is ad hoc signed and not notarised by Apple. macOS may block first l
 - [How to control Philips Hue from a Mac](https://lukecody.github.io/pinlight/setup/): Install, find the Hue Bridge, pair within 30 seconds and pin a shortcut.
 - [Troubleshooting](https://lukecody.github.io/pinlight/setup/#troubleshooting): Bridge discovery, pairing, offline lights and bulb capabilities.
 - [Latest release](https://github.com/lukecody/pinlight/releases/latest): Universal Mac disk image, release notes and SHA-256 checksum.
+- [Homebrew installation](https://lukecody.github.io/pinlight/setup/#homebrew): Use the project tap and check the signing caveat.
+- [Compare Mac apps](https://lukecody.github.io/pinlight/mac-apps/): Choose between a Hue Bridge shortcut, keyboard controls or direct Bluetooth.
 
 ## Project
 

@@ -39,3 +39,10 @@ The reference build was tested on Apple silicon with macOS 26 and Swift 6.0.3 in
 ## Build a handoff from Git
 
 Stage the intended files and run `./scripts/bundle.sh`. It archives the Git index, runs tests and packaging from the extracted source, verifies the extracted app signature and offline capture, and creates three ZIPs with `SHA256SUMS` under `build/release/`. The portfolio ZIP opens offline from `index.html`. The source archive retains the full editable project.
+
+## Distribution checklist
+
+- For the Developer ID release, install the Developer ID Application identity and its private key, then use `xcrun notarytool store-credentials Pinlight` to save a profile in Keychain. From the repo root, run `./scripts/notarize.sh 'Developer ID Application: Name (TEAMID)' Pinlight` with the actual identity. It creates a fresh universal build, signs and submits the disk image, staples the ticket, checks Gatekeeper and writes the final SHA-256 alongside the verified DMG. The existing preview download stays in place.
+- Test the actual download on a clean Mac before changing the preview notes. Upload only the final DMG and SHA256SUMS under a new version. Keep each tagged asset immutable for Homebrew. Update the version and SHA-256 in [the cask](Casks/pinlight.rb) and review the signing caveat. Match the version, size and signing information across README, the site, structured data and release notes.
+- The [download report](https://github.com/lukecody/pinlight/actions/workflows/downloads.yml) records cumulative public counts in each daily run summary. Run `./scripts/downloads.sh` locally with GitHub CLI and jq for the latest totals. Historical releases include the former app name. Counts include repeated and automated downloads.
+- The product sitemap lives at [sitemap.xml](https://lukecody.github.io/pinlight/sitemap.xml). Keep its canonical URLs current. The hexadecimal text file under docs is a public IndexNow ownership file for the project path.

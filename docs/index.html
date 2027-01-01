@@ -13,7 +13,9 @@
 <meta name="theme-color" content="#faf9f6">
 <meta property="og:title" content="Pinlight · Control Philips Hue from your Mac">
 <meta property="og:description" content="One click for your favourite light. Right-click for brightness, colour and rooms. A free local Hue Bridge utility for macOS.">
-<meta property="og:image" content="https://lukecody.github.io/pinlight/desk.jpg">
+<meta property="og:image" content="https://lukecody.github.io/pinlight/pinlight.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="The illuminated desk lamp and its macOS menu bar controls">
 <meta property="og:site_name" content="Pinlight">
 <meta property="og:locale" content="en_GB">
@@ -22,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pinlight · Philips Hue for Mac">
 <meta name="twitter:description" content="Pin your desk lamp or a whole room to the Mac menu bar. One click switches it. Right-click to dim it.">
-<meta name="twitter:image" content="https://lukecody.github.io/pinlight/desk.jpg">
+<meta name="twitter:image" content="https://lukecody.github.io/pinlight/pinlight.png">
 <meta name="twitter:image:alt" content="A lit desk lamp beside Pinlight’s brightness and temperature controls">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -39,7 +41,7 @@
         "@id": "https://lukecody.github.io/pinlight/#app"
       },
       "inLanguage": "en-GB",
-      "primaryImageOfPage": {"@type": "ImageObject", "url": "https://lukecody.github.io/pinlight/desk.jpg"}
+      "primaryImageOfPage": {"@type": "ImageObject", "url": "https://lukecody.github.io/pinlight/pinlight.png"}
     },
     {
       "@type": "SoftwareApplication",
@@ -97,13 +99,13 @@
   <section class="hero">
     <div class="intro">
       <h1>Control <span class="keep">Philips Hue</span> from <span class="keep">your Mac</span><span>.</span></h1>
-      <p>Pinlight is a free menu bar app for macOS. Pin a light, room or zone. Click the bulb to switch it on or off. Right-click to dim it or change colour.</p>
+      <p>Your favourite light, one click away. Pinlight is a free macOS menu bar app. Click the bulb to switch a light, room or zone. Right-click to dim it or change colour.</p>
       <div class="links">
         <a class="button" href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>Download for Mac</a>
         <a href="https://lukecody.com/pinlight#part-2">Try the demo <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
       <small>macOS 13+ · Apple silicon &amp; Intel · Hue Bridge required</small>
-      <small class="preview">Preview build · <a href="#install">Installation and signing notes</a></small>
+      <small class="preview">Preview build · <a href="#install">Installation and signing notes</a> · <a href="setup/#homebrew">Homebrew</a></small>
     </div>
     <fieldset>
       <legend>App screenshots</legend>
@@ -145,6 +147,13 @@
     <details id="rooms-and-zones"><summary>Can I switch an entire room or zone in one click?</summary><p>Yes. Right-click the bulb, choose <b>Rooms &amp; zones</b> and pin a group. The menu bar bulb now controls that group. You can still adjust individual lights without changing the shortcut. <a href="https://lukecody.com/pinlight#many-lights">Try a simulated home with 120 lights</a>.</p></details>
     <details><summary>Where do my light names come from?</summary><p>Pinlight reads them from your bridge. Rename a light, room or zone in Hue and refresh the panel. Your pin follows the device ID.</p></details>
     <details><summary>What if my bridge doesn’t appear?</summary><p>Check that your Mac is on the same network, then check System Settings → Privacy &amp; Security → Local Network. Retry discovery or <a href="setup/#troubleshooting">see troubleshooting</a>.</p></details>
+  </section>
+  <section class="reading" aria-label="More about Pinlight">
+    <div><h2>One click at your desk</h2>
+      <p>Watch the lamp respond to a click in this 10-second demonstration. The <a href="https://lukecody.com/pinlight#part-2">interactive demo</a> lets you change the shortcut yourself.</p>
+      <a href="mac-apps/">Compare Philips Hue apps for Mac →</a>
+    </div>
+    <video controls muted loop playsinline preload="none" poster="pinlight.png" width="1280" height="640" aria-label="The power switch turns a desk lamp on and off in a simulated room"><source src="pinlight.mp4" type="video/mp4"><a href="pinlight.mp4">Watch the silent demo</a></video>
   </section>
   <section class="community">
     <div><h2>Using Pinlight?</h2><p>Star the project to save it on GitHub, or <a href="https://github.com/lukecody/pinlight/issues">report an issue</a>.</p></div>
