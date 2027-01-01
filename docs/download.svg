@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="48" viewBox="0 0 238 48" role="img" aria-label="Download Pinlight for Mac">
+  <rect x=".5" y=".5" width="237" height="47" rx="23.5" fill="#ffca8a" stroke="#df9a59"/>
+  <g fill="none" stroke="#3d2314" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 15v12m-5-5 5 5 5-5M22 27v3q0 2 2 2h12q2 0 2-2v-3"/>
+  </g>
+  <text x="50" y="29" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-weight="600" font-size="15" fill="#3d2314">Download for Mac</text>
+  <path stroke="#3d2314" stroke-opacity=".24" d="M189 15v18"/>
+  <text x="210" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#663418">DMG</text>
+</svg>

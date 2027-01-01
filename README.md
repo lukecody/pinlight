@@ -1,35 +1,37 @@
 <div align="center">
-  <img src="portfolio/media/icon.png" width="92" alt="">
-  <h1>Pinlight</h1>
-  <p><strong>Philips Hue controls for the Mac menu bar</strong></p>
-  <p>Pin a light, room or zone. Click the bulb to switch it. Right-click to dim it.</p>
-  <p><a href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg"><strong>Download for Mac ↓</strong></a> · <a href="https://lukecody.github.io/pinlight/#install">Installation guide</a> · <a href="https://lukecody.com/pinlight#part-2">Try the controls ↗</a></p>
-  <p><sub>2.5.0 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
+  <img src="docs/icon.png" width="86" alt="">
+  <h1>Pinlight · Philips Hue for Mac</h1>
+  <p><strong>Control Philips Hue lights from your Mac menu bar.</strong><br>Pin a light, room or zone. Click the bulb to switch it on or off. Right-click to dim it.</p>
+  <p><a href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg"><img src="docs/download.svg" alt="Download Pinlight for Mac (.dmg)" width="238" height="48"></a></p>
+  <p>Free preview · macOS 13+ · Apple silicon and Intel · Hue Bridge required</p>
+  <p><a href="https://lukecody.com/pinlight#part-2">Try the interactive demo</a> · <a href="https://lukecody.github.io/pinlight/setup/">Setup guide</a> · <a href="https://github.com/lukecody/pinlight/releases/latest">Release notes and checksum</a></p>
 </div>
 
-[![Pinlight with the desk lamp pinned at 72% and a warm white of 2700 K](portfolio/media/desk.jpg)](https://lukecody.com/pinlight)
+[![Pinlight showing a desk lamp pinned at 72% brightness and 2700 K beside the real lamp](docs/desk.jpg)](https://lukecody.github.io/pinlight/)
 
-## Install and pair
+Pinlight is a native macOS menu bar app that talks directly to your Philips Hue Bridge over your local network. You can change the colour of a bookshelf light or dim the whole room while keeping your desk lamp one click away.
 
-This free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block it on first launch. Read [Apple’s guidance](https://support.apple.com/en-us/102445) or [build from source](#try-it-locally). You can [try the interactive demo](https://lukecody.com/pinlight#part-2) without installing anything.
+**Find Pinlight useful?** Use **☆ Star** at the top of this page to save it on GitHub. For new versions, [follow releases](https://github.com/lukecody/pinlight/releases.atom).
 
-1. [Download Pinlight.dmg](https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg), open it and drag **Pinlight** to **Applications**. If you’re upgrading, quit the previous app first. Once Pinlight opens with your saved shortcut, you can remove the older app from Applications.
-2. Open Pinlight from Applications. Look for the bulb in your Mac menu bar.
-3. Connect to the same network as your Hue Bridge. Choose **Find bridge** and allow Local Network access when asked.
-4. Press the round button on the bridge and click **Pair** within 30 seconds. Click the pin next to your favourite light.
+## How to control Philips Hue lights from a Mac
 
-Pinlight uses one local Philips Hue Bridge at a time. Bluetooth-only bulbs need to be added to a bridge first. [Release notes and SHA-256 checksum](https://github.com/lukecody/pinlight/releases/latest)
+1. [Download Pinlight.dmg](https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg), open it and drag **Pinlight** to **Applications**. Quit any older copy before upgrading.
+2. Open Pinlight and look for the bulb in the menu bar. Connect your Mac to the same network as your Hue Bridge.
+3. Choose **Find bridge** and allow Local Network access if prompted. Press the button on the bridge and click **Pair** within 30 seconds.
+4. Click the pin next to a light, room or zone. **Left-click** the menu bar bulb to switch it. **Right-click** or **Control-click** for brightness, white temperature and colour.
 
-## Keep one light a click away
+The free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block it on first launch. Read [Apple’s guidance](https://support.apple.com/en-us/102445) or [build from source](#try-it-locally).
 
-Leave the desk lamp pinned while you change the colour of the bookshelf or dim a whole room. The amber pin shows what the menu bar controls. Click the menu bar bulb even when the panel is open. A filled bulb means on, an outline means off and a slash means unavailable. Hover to check the name and level. Selecting a different row leaves that shortcut in place.
+[See setup screenshots](https://lukecody.github.io/pinlight/setup/) · [Troubleshoot a missing bridge](https://lukecody.github.io/pinlight/setup/#troubleshooting) · [Try without hardware](https://lukecody.com/pinlight#part-2)
+
+## One click for your favourite light
+
+The amber pin marks your shortcut. Selecting another row lets you adjust that light without moving the pin. The menu bar bulb fills in when the pinned light is on. An outline means off and a slash means unavailable. Hover over the bulb to check the name and level.
 
 <p align="center">
-  <img src="portfolio/captures/visual-light.png" width="43%" alt="Light appearance with the desk lamp selected">
-  <img src="portfolio/captures/visual-dark.png" width="43%" alt="Dark appearance with warm controls">
+  <img src="portfolio/captures/visual-light.png" width="43%" alt="Light mode with the desk lamp selected">
+  <img src="portfolio/captures/visual-dark.png" width="43%" alt="Dark mode with warm white controls">
 </p>
-
-Names come from the local Hue bridge. Rename a light, room or zone in Hue and refresh the panel. The pin follows its ID. Both tabs reserve the same height for up to four rows. If either tab has more, scroll or type part of a name to filter the current tab.
 
 | Action | Result |
 | --- | --- |
@@ -42,7 +44,15 @@ Names come from the local Hue bridge. Rename a light, room or zone in Hue and re
 | Choose a swatch | Apply a white temperature or colour supported by the selected light |
 | Open Settings | Manage launch at login, start pairing or quit |
 
-The app uses the local Hue HTTPS API and Bonjour. It checks the certificate chain against the bundled Hue roots and matches the certificate to the bridge ID. It stores addresses and the shortcut in preferences. It has no account service or analytics.
+## Compatibility and privacy
+
+**Can I use Pinlight without a Hue Bridge?** Physical lights need a bridge. Pinlight supports one bridge at a time and cannot control Bluetooth-only bulbs directly. The [browser demo](https://lukecody.com/pinlight#part-2) and local demo mode work without hardware.
+
+**Does it need a cloud account?** Pinlight needs no additional account or subscription. It uses Bonjour and the local Hue HTTPS API. It checks the certificate chain against the bundled Hue roots and matches the certificate to the bridge ID. The pairing key lives in macOS Keychain. Bridge addresses and the shortcut stay in local preferences. Pinlight has no analytics. You need to be on the bridge’s network to control your lights.
+
+**Can I control a whole room?** Yes. Choose **Rooms & zones** and pin a group. Names come from the bridge. If either tab has more than four entries, scroll or search by name in the current tab. A rename keeps the pin because it follows the device ID. [Try searching 120 simulated lights](https://lukecody.com/pinlight#many-lights).
+
+**Which Macs can run it?** One universal download supports Apple silicon and Intel Macs running macOS 13 Ventura or later. The panel uses Liquid Glass on macOS 26 and a frosted material on earlier releases.
 
 ### Troubleshooting
 
@@ -64,7 +74,7 @@ cd pinlight
 
 Demo mode leaves saved bridge settings, the login Keychain and login items alone. Quit from Settings. To install your local build, quit any running copy, run `./build.sh install` and open `~/Applications/Pinlight.app`. The previous copy in that folder is backed up under `build/`.
 
-The panel uses native Liquid Glass on macOS 26 and a frosted material on earlier systems. It follows system appearance, contrast, transparency and motion settings.
+The panel follows system appearance, contrast, transparency and motion settings.
 
 **Upgrading from 1.0** — The first normal launch moves the legacy Hue credential to the login Keychain and removes the old value from preferences after a successful save. An older app may need pairing again after a rollback. Ad-hoc builds can trigger Keychain approval prompts after recompilation. Use the demo to try the interface before upgrading.
 

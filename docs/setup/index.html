@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to control Philips Hue lights on a Mac | Pinlight setup</title>
+<meta name="description" content="Install Pinlight on macOS, connect your Mac to a Philips Hue Bridge, pin a light or room to the menu bar and fix common pairing problems.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://lukecody.github.io/pinlight/setup/">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta name="theme-color" content="#faf9f6">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Pinlight">
+<meta property="og:title" content="How to control Philips Hue lights on a Mac">
+<meta property="og:description" content="Pair a Hue Bridge, put your favourite light in the menu bar and troubleshoot common connection problems.">
+<meta property="og:url" content="https://lukecody.github.io/pinlight/setup/">
+<meta property="og:image" content="https://lukecody.github.io/pinlight/desk.jpg">
+<meta property="og:image:alt" content="A desk lamp beside its controls in Pinlight for Mac">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"TechArticle",
+  "headline":"How to control Philips Hue lights on a Mac",
+  "description":"Install Pinlight, pair a Hue Bridge and pin a light, room or zone to the macOS menu bar.",
+  "url":"https://lukecody.github.io/pinlight/setup/",
+  "inLanguage":"en-GB",
+  "author":{"@type":"Person","name":"Luke Carr","url":"https://lukecody.com/"},
+  "image":["https://lukecody.github.io/pinlight/desk.jpg","https://lukecody.github.io/pinlight/setup/bridge.webp","https://lukecody.github.io/pinlight/setup/pin.webp"],
+  "about":{"@type":"SoftwareApplication","@id":"https://lukecody.github.io/pinlight/#app","name":"Pinlight","url":"https://lukecody.github.io/pinlight/","operatingSystem":"macOS 13 or later","applicationCategory":"UtilitiesApplication"}
+}
+</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../icon.png" alt="" width="44" height="44">Pinlight</a>
+  <nav aria-label="Main"><a href="#troubleshooting">Troubleshooting</a><a class="star" href="https://github.com/lukecody/pinlight"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.8 2.92 5.94 6.55.94-4.74 4.62 1.12 6.54L12 17.75l-5.85 3.09 1.12-6.54-4.74-4.62 6.55-.94Z"/></svg>Star on GitHub</a></nav>
+</header>
+<main class="guide">
+  <section class="guide-intro">
+    <a href="../">← Pinlight for Mac</a>
+    <h1>How to control <span class="keep">Philips Hue</span> lights on <span class="keep">a Mac</span><span>.</span></h1>
+    <p>Install Pinlight, pair your Hue Bridge and pin a light to the menu bar. After that, one click switches it on or off. Right-click the bulb to dim it, change white temperature or pick a colour.</p>
+    <p>You’ll need macOS 13 or later, a Philips Hue Bridge on the same network as your Mac and at least one light already added to that bridge. Pinlight doesn’t pair directly with Bluetooth bulbs.</p>
+    <div class="links"><a class="button" href="https://github.com/lukecody/pinlight/releases/latest/download/Pinlight.dmg">Download for Mac ↓</a><a href="#troubleshooting">Troubleshooting</a></div>
+  </section>
+  <section class="step" id="install">
+    <div>
+      <h2>1. Install Pinlight</h2>
+      <p>Quit any previous version. Open <strong>Pinlight.dmg</strong>, drag Pinlight to <strong>Applications</strong> and open it from there. Look for a small bulb near the clock in your Mac menu bar.</p>
+      <p>The same download works on Apple silicon and Intel Macs. This free preview is ad hoc signed and hasn’t been notarised by Apple. macOS may block the first launch. See <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> or <a href="https://github.com/lukecody/pinlight#try-it-locally">build Pinlight from source</a>.</p>
+      <a href="https://github.com/lukecody/pinlight/releases/latest">Release notes and SHA-256 checksum ↗</a>
+    </div>
+    <div class="step-art"><img src="../desk.jpg" width="2112" height="1260" alt="Pinlight’s menu bar panel with power, brightness and temperature controls"></div>
+  </section>
+  <section class="step" id="pair">
+    <div>
+      <h2>2. Pair your Hue Bridge</h2>
+      <ol>
+        <li>Connect your Mac to the same local network as the bridge. Your Mac can use Wi-Fi while the bridge uses Ethernet.</li>
+        <li>Click <strong>Find bridge</strong> and allow Local Network access if asked. Wait for Pinlight to find the bridge.</li>
+        <li>Press the round button on the physical Hue Bridge, then click <strong>Pair</strong> in Pinlight within 30 seconds.</li>
+      </ol>
+      <p>Your lights, rooms and zones appear with the names you set in Hue. Pinlight stores the pairing key in macOS Keychain. It connects to one bridge at a time.</p>
+    </div>
+    <div class="step-art panel"><img src="bridge.webp" width="720" height="629" loading="lazy" alt="The Connect to Hue panel with the Find bridge button"></div>
+  </section>
+  <section class="step" id="pin">
+    <div>
+      <h2>3. Pin your favourite light</h2>
+      <p>Choose <strong>Lights</strong> or <strong>Rooms &amp; zones</strong>, then click the pin beside a name. The amber pin marks the shortcut. Clicking another row lets you adjust that light without moving the shortcut.</p>
+      <p>For example, pin Bookshelf, then select Desk lamp and lower its brightness. A click on the menu bar bulb still switches Bookshelf.</p>
+      <p>The bulb is solid when the pinned light is on, outlined when it’s off and slashed when it’s unavailable. Right-click or Control-click the bulb to reopen the panel.</p>
+      <a href="https://lukecody.com/pinlight#part-2">Try pinning a light in the interactive demo ↗</a>
+    </div>
+    <div class="step-art panel cool"><img src="pin.webp" width="360" height="470" loading="lazy" alt="Pinlight showing an amber pin next to Bookshelf at 35% brightness"></div>
+  </section>
+  <section class="faq" id="troubleshooting">
+    <h2>Troubleshooting</h2>
+    <details open id="bridge-not-found"><summary>Why can’t my Mac find the Hue Bridge?</summary><p>Check that the bridge is powered and connected to your router. Make sure your Mac is on the same network. Guest Wi-Fi can isolate devices. On Macs with a Local Network section, check System Settings → Privacy &amp; Security → Local Network and allow Pinlight. Try <strong>Find bridge</strong> again.</p></details>
+    <details id="pair-again"><summary>How do I pair again if access expires?</summary><p>Right-click the bulb, open Settings and choose <strong>Pair with a bridge…</strong> if you’re not already on the setup screen. Find the bridge before pressing its button, then click Pair within 30 seconds.</p></details>
+    <details id="offline"><summary>Why does one light show as offline?</summary><p>Check the wall switch. The bulb needs power to receive commands. Once it has power, refresh the panel and check whether the light also responds in Hue.</p></details>
+    <details id="colour"><summary>Why can’t I change a bulb’s colour?</summary><p>Pinlight displays the controls your bridge reports. A dimmable white bulb may have only a brightness slider. In a room with several types of bulb, only compatible lights respond to a colour change.</p></details>
+    <details id="startup"><summary>Can Pinlight start when I log in?</summary><p>Yes. Right-click the bulb, open Settings and turn on <strong>Launch at login</strong>. If macOS requests approval, review Login Items in System Settings.</p></details>
+  </section>
+  <section class="community">
+    <div><h2>Still stuck?</h2><p>Include your macOS version and what happened. Leave out bridge addresses, device names and pairing keys.</p></div>
+    <a class="star" href="https://github.com/lukecody/pinlight/issues/new">Report an issue ↗</a>
+  </section>
+</main>
+<footer><a href="../">Pinlight for Mac</a><a href="https://lukecody.com/">Made by Luke Carr</a><span>Independent of Philips Hue and Apple.</span></footer>
+</body>
+</html>

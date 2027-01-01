@@ -1,0 +1,20 @@
+# Pinlight
+
+> Pinlight is a free, independent macOS menu bar app by Luke Carr for controlling Philips Hue lights from a Mac. Pin one light, room or zone and click the menu bar bulb to switch it on or off. Right-click for brightness, white temperature and colour on compatible bulbs.
+
+Requires macOS 13 or later on Apple silicon or Intel. Physical lights require one Philips Hue Bridge on the same local network. Pinlight does not connect directly to Bluetooth bulbs or control a bridge remotely. It uses the local Hue API and macOS Keychain. No additional account, subscription or analytics.
+
+The preview is ad hoc signed and not notarised by Apple. macOS may block first launch. An interactive simulation is available without installing anything.
+
+## Download and setup
+
+- [Pinlight for Mac](https://lukecody.github.io/pinlight/): Features, screenshots, requirements and download.
+- [How to control Philips Hue from a Mac](https://lukecody.github.io/pinlight/setup/): Install, find the Hue Bridge, pair within 30 seconds and pin a shortcut.
+- [Troubleshooting](https://lukecody.github.io/pinlight/setup/#troubleshooting): Bridge discovery, pairing, offline lights and bulb capabilities.
+- [Latest release](https://github.com/lukecody/pinlight/releases/latest): Universal Mac disk image, release notes and SHA-256 checksum.
+
+## Project
+
+- [GitHub repository](https://github.com/lukecody/pinlight): Swift source, local build instructions and tests.
+- [Interactive demo and case study](https://lukecody.com/pinlight): Try the menu bar controls with simulated lights.
+- [Support](https://github.com/lukecody/pinlight/issues): Known issues and bug reports.
