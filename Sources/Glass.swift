@@ -141,8 +141,8 @@ struct GlassPress: ButtonStyle {
 
     override func cancelOperation(_ sender: Any?) { orderOut(nil) }
     func windowDidResignKey(_ notification: Notification) {
-        // Let the status button finish a click that dismisses the panel. Otherwise its
-        // mouse-up would see a closed panel and inadvertently toggle the lamp.
+        // Keep visibility stable until the button action can distinguish a primary
+        // toggle from a secondary click that dismisses the controls.
         if let anchor, let bar = anchor.window,
            bar.convertToScreen(anchor.convert(anchor.bounds, to: nil)).contains(NSEvent.mouseLocation) {
             return

@@ -63,13 +63,16 @@ async function walkthrough(a: Act<Home>) {
   await a.wait(900)
 }
 
-function Icon({ pin = false, filled = false }) {
+function Icon({ pin = false, filled = false, menu = false }) {
   return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor"
     strokeWidth="1.55" strokeLinejoin="round" strokeLinecap="round" fill="none">
     {pin ? <g transform="rotate(42 12 12)">
       <path d="M12 14.2V22"/>
       <path fill={filled ? 'currentColor' : 'none'} d="M8.4 2.4h7.2a1 1 0 0 1 .7 1.7l-1.1 1 .5 5c1.6 1 2.4 2.3 2.5 4H5.8c.1-1.7.9-3 2.5-4l.5-5-1.1-1a1 1 0 0 1 .7-1.7Z"/>
-    </g> : <>
+    </g> : menu && filled ? <>
+      <path fill="currentColor" d="M9.5 16.2c0-3-2.4-3.6-2.4-6.5a4.9 4.9 0 1 1 9.8 0c0 2.9-2.4 3.5-2.4 6.5Z"/>
+      <path d="M10 19h4M11 21.6h2M12 1v1.5M3.1 9.7h1.5M19.4 9.7h1.5M5.5 3.4l1.1 1.1m10.8 0 1.1-1.1"/>
+    </> : <>
       <path fill={filled ? '#ffbd44' : 'none'} fillOpacity=".36" d="M9.2 16.2c0-3.6-3.4-4.3-3.4-8a6.2 6.2 0 1 1 12.4 0c0 3.7-3.4 4.4-3.4 8Z"/>
       <path d="M9.7 19h4.6M11 21.6h2"/>
       {filled && <path d="M10 8.8l2 2 2-2M12 10.8v5"/>}
@@ -112,7 +115,7 @@ function Panel({ s, set, pause, large = false }: { s: Home, set: SetHome, pause?
     <div className="ol-bar">
       <button data-target="shortcut" disabled={pinned < 0} aria-label={pinned < 0 ? 'No shortcut' : 'Toggle pinned ' + names[pinned]}
         onClick={() => set(toggle(s, pinned))} aria-pressed={pinned >= 0 && !!brightness(s, pinned)}>
-        <Icon filled={pinned >= 0 && !!brightness(s, pinned)}/>
+        <Icon menu filled={pinned >= 0 && !!brightness(s, pinned)}/>
         <span aria-live="polite">{names[pinned] ?? 'No shortcut'}</span>
       </button>
       <span>9:41</span>

@@ -140,11 +140,19 @@ import SwiftUI
         scroll.contentView.scroll(to: NSPoint(x: 0, y: document.bounds.height - scroll.contentView.bounds.height))
         scroll.reflectScrolledClipView(scroll.contentView)
         try await settle()
-        let bottom = large.height - 38
+        // Scroll bars can overlay the content or reserve a separate gutter.
+        // Use the actual clip rect and settle the lazy stack before hitting the row.
+        if document.bounds.height - scroll.contentView.bounds.maxY > 1 {
+            scroll.contentView.scroll(to: NSPoint(x: 0, y: document.bounds.height - scroll.contentView.bounds.height))
+            scroll.reflectScrolledClipView(scroll.contentView)
+            try await settle()
+        }
+        let viewport = host.view.convert(scroll.contentView.bounds, from: scroll.contentView)
+        let bottom = viewport.maxY - 22
         try capture("bottom")
-        try await click(314, bottom)
+        try await click(viewport.maxX - 31, bottom)
         Tests.check(bridge.lights.first { $0.name == "Light 120" }?.on == true, "toggle last of 120 lights")
-        try await click(261, bottom)
+        try await click(viewport.maxX - 71, bottom)
         Tests.check(model.pinned?.name == "Light 120", "pin last of 120 lights")
         model.query = " light 120 "
         try await settle()
@@ -161,12 +169,58 @@ import SwiftUI
         try await click(272, 383)
         Tests.check(model.pinned?.name == "Zone 20", "pin a filtered group")
         window.orderOut(nil)
+        try await checkMenuBar()
         try await checkWindow(useSystemGlass: false)
         if #available(macOS 26, *) { try await checkWindow(useSystemGlass: true) }
         let scale = TemperatureScale(200...450)
         Tests.check(scale?.mireds(-1) == 450 && scale?.mireds(101) == 200, "hardware temperature limits")
         Tests.check(scale?.position(5000) == 100 && TemperatureScale(200...200) == nil, "fixed temperature")
         Tests.check(TemperatureScale(153...500)?.mireds(50) == 234, "linear kelvin midpoint")
+    }
+
+    private func checkMenuBar() async throws {
+        let home = SimulatedBridge()
+        let fixture = Controller(simulation: home)
+        await fixture.reload()
+        let button = NSButton()
+        var visible = false
+        let menu = MenuBar(button: button, model: fixture, togglePanel: { visible.toggle() },
+                           dismissPanel: { visible = false })
+        func primary() {
+            Tests.check(button.sendAction(button.action, to: button.target), "menu bar button dispatches its action")
+        }
+        primary()
+        Tests.check(visible && !fixture.busy, "no shortcut opens the controls")
+        fixture.pin(home.lights[0].id)
+        fixture.select(home.lights[2].id)
+        let on = button.image?.tiffRepresentation
+        Tests.check(on != nil && button.image?.isTemplate == true && button.toolTip?.contains("On") == true,
+                    "lit shortcut has a template bulb and an explicit on state")
+        primary()
+        try await Tests.waitUntil { !fixture.busy && !fixture.reading }
+        Tests.check(!visible && !home.lights[0].on && !home.lights[2].on, "first click closes controls and switches only the pin")
+        Tests.check(button.image?.tiffRepresentation != on && button.toolTip?.contains("Off") == true,
+                    "off has a distinct bulb and label")
+        primary()
+        try await Tests.waitUntil { !fixture.busy && !fixture.reading }
+        Tests.check(home.lights[0].on && home.lights[0].bri == 183, "closed panel click restores pinned light and level")
+        for kind in [NSEvent.EventType.rightMouseUp, .leftMouseUp] {
+            guard let event = NSEvent.mouseEvent(with: kind, location: .zero,
+                modifierFlags: kind == .leftMouseUp ? [.control] : [], timestamp: 0,
+                windowNumber: 0, context: nil, eventNumber: 1, clickCount: 1, pressure: 1) else { throw HueError.invalid }
+            menu.activate(event: event)
+            Tests.check(visible == (kind == .rightMouseUp) && !fixture.busy, "secondary clicks only toggle the panel")
+        }
+        home.lights[0].on = false
+        await fixture.reload(shortcutOnly: true)
+        Tests.check(button.toolTip?.contains("Off") == true, "external changes refresh the bulb")
+        fixture.pin(home.lights[3].id)
+        primary()
+        try await Tests.waitUntil { !fixture.busy && !fixture.reading }
+        Tests.check(home.lights.allSatisfy { !$0.on }, "group shortcut switches its members")
+        fixture.page = .setup
+        primary()
+        Tests.check(visible && !fixture.busy, "setup click never sends a command")
     }
 
     // Exercise the actual menu bar window separately from the mouse event fixture.

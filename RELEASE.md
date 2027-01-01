@@ -1,10 +1,13 @@
-# Office Lamp 2.4.2
+# Office Lamp 2.4.3
 
 This public preview adds a universal Mac disk image and fine outline controls. An amber pin marks the active shortcut. The download is ad hoc signed and has not been notarised.
 
 The original one-click switch remains the primary action. The new panel puts colour and brightness alongside device selection. The pin is independent of the selected row.
 
 ## Changes
+
+- Left-click the menu bar bulb to switch the pinned light, room or zone, even when the panel is open. Right-click or Control-click to show or hide the controls.
+- A filled bulb with rays means on. An outline means off. A slash means unavailable. The app checks for external changes every three seconds while awake and idle.
 
 - Fixed a window sizing issue on the frosted material used before macOS 26. Opening Settings now shrinks the panel and returning to Lights restores its full height. Both window styles have regression tests.
 
