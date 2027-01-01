@@ -40,7 +40,7 @@ import AppKit
         let light = model.pinned
         let unavailable = model.offline || light?.reachable == false || !model.connected
         let lit = !unavailable && light?.on == true
-        let symbol = unavailable ? "lightbulb.slash" : lit ? "lightbulb.max.fill" : "lightbulb"
+        let symbol = unavailable ? "lightbulb.slash" : lit ? "lightbulb.fill" : "lightbulb"
         let description: String
         if unavailable {
             description = model.message ?? (light.map { "\($0.name) · Offline" } ?? "Office Lamp · Click to set up")
@@ -52,8 +52,7 @@ import AppKit
         }
         let tip = (model.demo ? "Demo · " : "") + description
         let image = NSImage(systemSymbolName: symbol, accessibilityDescription: tip)
-            ?? NSImage(systemSymbolName: lit ? "lightbulb.fill" : "lightbulb", accessibilityDescription: tip)
-        let configured = image?.withSymbolConfiguration(.init(pointSize: lit ? 13 : 14, weight: .regular)) ?? image
+        let configured = image?.withSymbolConfiguration(.init(pointSize: 14, weight: .regular)) ?? image
         configured?.isTemplate = true
         button.image = configured
         button.toolTip = tip

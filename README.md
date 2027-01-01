@@ -4,7 +4,7 @@
   <p><strong>Philips Hue controls for the Mac menu bar</strong></p>
   <p>Pin a light, room or zone. Click the bulb to switch it. Right-click to dim it.</p>
   <p><a href="https://github.com/lukecody/office-lamp/releases/latest/download/Office-Lamp.dmg"><strong>Download for Mac ↓</strong></a> · <a href="https://lukecody.github.io/office-lamp/#install">Installation guide</a> · <a href="https://lukecody.com/office-lamp#part-2">Try the controls ↗</a></p>
-  <p><sub>2.4.3 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
+  <p><sub>2.4.4 preview · macOS 13+ · Apple silicon and Intel · Local Hue Bridge</sub></p>
 </div>
 
 [![Office Lamp with the desk lamp pinned at 72% and a warm white of 2700 K](portfolio/media/desk.jpg)](https://lukecody.com/office-lamp)
@@ -22,7 +22,7 @@ Office Lamp uses one local Philips Hue Bridge at a time. Bluetooth-only bulbs ne
 
 ## Keep one light a click away
 
-Leave the desk lamp pinned while you change the colour of the bookshelf or dim a whole room. The amber pin shows what the menu bar controls. Click the menu bar bulb even when the panel is open. A filled bulb with rays means on, an outline means off and a slash means unavailable. Hover to check the name and level. Selecting a different row leaves that shortcut in place.
+Leave the desk lamp pinned while you change the colour of the bookshelf or dim a whole room. The amber pin shows what the menu bar controls. Click the menu bar bulb even when the panel is open. A filled bulb means on, an outline means off and a slash means unavailable. Hover to check the name and level. Selecting a different row leaves that shortcut in place.
 
 <p align="center">
   <img src="portfolio/captures/visual-light.png" width="43%" alt="Light appearance with the desk lamp selected">
